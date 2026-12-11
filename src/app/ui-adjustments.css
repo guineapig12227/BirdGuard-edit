@@ -1,19 +1,19 @@
 /* ========================================
    1. 홈 화면의 두 제목: 볼드
    ======================================== */
-
+ 
 .site-shell .hero > .hero-copy > h1,
 .site-shell .hero > .hero-copy > h1 > em,
 .site-shell .why-section > h2 {
   font-weight: 700;
 }
-
-
+ 
+ 
 /* ========================================
    2. 버튼 글씨: 미디엄
    선택하거나 활성화된 버튼에도 동일하게 적용
    ======================================== */
-
+ 
 .site-shell button,
 .site-shell button.active,
 .site-shell button.selected,
@@ -21,57 +21,57 @@
 .site-shell button[aria-selected="true"] {
   font-weight: 500;
 }
-
+ 
 /* 버튼 내부의 별도 강조 태그도 버튼의 굵기를 따르도록 설정 */
 .site-shell button :is(span, b, strong, small, em) {
   font-weight: inherit;
 }
-
-
+ 
+ 
 /* ========================================
    3. 분석 결과 화면 간격
    큰 구간 사이: 기존 24px 유지
    제목과 바로 아래 내용 사이: 10px
    ======================================== */
-
+ 
 .analysis-page {
   --analysis-block-gap: 24px;
   --analysis-heading-gap: 10px;
-
+ 
   gap: var(--analysis-block-gap);
 }
-
+ 
 /* 제목의 아래쪽 여백이 중복되지 않도록 정리 */
 .analysis-page > .analysis-summary > section > h2 {
   margin-bottom: 0;
 }
-
+ 
 /* 공간 인지 / 착시 환경 분석 / 위험도 진단의 제목 아래 간격 */
 .analysis-page > .analysis-summary > section > h2 + .classification-card,
 .analysis-page > .analysis-summary > section > h2 + .metric-grid,
 .analysis-page > .analysis-summary > section > h2 + .risk-card {
   margin-top: var(--analysis-heading-gap);
 }
-
+ 
 /* '전문 분석 데이터 보기' 제목 */
 .analysis-page > .analysis-summary > details > summary {
   margin: 0;
 }
-
+ 
 /* 펼친 상태: 제목과 상세 분석 목록 사이를 10px로 설정 */
 .analysis-page > .analysis-summary > details > ul {
   display: grid;
   gap: 7px;
-
+ 
   margin: var(--analysis-heading-gap) 0 0;
   padding: 0;
 }
-
+ 
 /* 목록 자체의 여백이 제목 아래 간격에 더해지지 않도록 정리 */
 .analysis-page > .analysis-summary > details > ul > li {
   margin: 0 7px;
 }
-
+ 
 /*
    분석 요약과 바로 다음 '추천 조건 확인' 블록 사이 간격.
    부모의 기본 간격 24px에서 14px를 줄여 최종 10px로 맞춤.
@@ -82,44 +82,44 @@
     var(--analysis-heading-gap) - var(--analysis-block-gap)
   );
 }
-
+ 
 /* ========================================
    4. 버디존 지도 햄버거 메뉴
    화면 전체 높이, 가로 1/3 크기의 세로 메뉴바
    ======================================== */
-
+ 
 .buddy-menu-backdrop {
   position: fixed;
   inset: 0;
   z-index: 40;
   background: #0f1f1966;
 }
-
+ 
 .buddy-menu {
   position: fixed;
   top: 0;
   right: 0;
   z-index: 41;
-
+ 
   width: calc(100vw / 3);
   height: 100vh;
   height: 100dvh;
-
+ 
   display: flex;
   flex-direction: column;
   background: #fff;
   box-shadow: -8px 0 30px #173d2b26;
-
+ 
   transform: translateX(100%);
   visibility: hidden;
-  transition: transform 0.5s ease, visibility 0.5s;
+  transition: transform 0.25s ease, visibility 0.25s;
 }
-
+ 
 .buddy-menu.open {
   transform: none;
   visibility: visible;
 }
-
+ 
 .buddy-menu-head {
   height: 62px;
   display: flex;
@@ -129,11 +129,11 @@
   padding: 0 12px 0 16px;
   border-bottom: 1px solid var(--line);
 }
-
+ 
 .buddy-menu-head b {
   font-size: 15px;
 }
-
+ 
 .buddy-menu-head button {
   width: 36px;
   height: 36px;
@@ -144,7 +144,7 @@
   display: grid;
   place-items: center;
 }
-
+ 
 .buddy-menu ul {
   list-style: none;
   margin: 0;
@@ -152,7 +152,7 @@
   display: grid;
   gap: 4px;
 }
-
+ 
 .buddy-menu li button {
   width: 100%;
   border: 0;
@@ -166,45 +166,49 @@
   font-size: 14px;
   color: var(--ink);
 }
-
+ 
 .buddy-menu li button:hover,
 .buddy-menu li button:focus-visible {
   background: #f1faf6;
 }
-
-.buddy-menu li svg {
-  width: 19px;
-  flex: none;
-  color: var(--green);
+ 
+/* 좁은 화면: 1/3 폭에 맞춰 글씨와 여백을 줄임 */
+@media (max-width: 560px) {
+  .buddy-menu-head { padding: 0 8px 0 12px; }
+  .buddy-menu ul { padding: 6px 4px; }
+  .buddy-menu li button { padding: 12px 6px; gap: 6px; font-size: 12px; }
 }
-
-
-
+ 
+@media (prefers-reduced-motion: reduce) {
+  .buddy-menu { transition: none; }
+}
+ 
+ 
 /* ========================================
    5. 분석 결과 화면 글씨
    ======================================== */
-
+ 
 /* '분석 결과' / '맞춤 디자인 추천' 페이지 제목 */
 .analysis-page > .page-title > div > h1 {
   font-weight: 700;
 }
-
+ 
 /* 공간 인지 / 착시 환경 분석 / 위험도 진단: 볼드 + 기존 15px에서 2px 키움 */
 .analysis-page > .analysis-summary > section > h2 {
   font-size: 17px;
   font-weight: 700;
 }
-
+ 
 /* 빨간 블록의 '충돌 위험도' 문장 */
 .analysis-page .risk-card h3 {
   font-weight: 700;
 }
-
-
+ 
+ 
 /* ========================================
    6. 전문 분석 데이터 보기: 테두리 없는 접기/펴기 버튼
    ======================================== */
-
+ 
 .evidence-toggle > button {
   border: 0;
   background: none;
@@ -217,61 +221,224 @@
   font-size: 16px;
   color: var(--ink);
 }
-
+ 
 .evidence-toggle > button > svg {
   width: 17px;
 }
-
+ 
 .evidence-chevron {
   transition: transform 0.2s ease;
 }
-
+ 
 .evidence-chevron.open {
   transform: rotate(180deg);
 }
-
-
-
+ 
+ 
+/* ========================================
+   7. 디자인 선택 후 최종 화면 설명 블록
+   ======================================== */
+ 
+/* 'ooo 맞춤 디자인' 제목 */
+.result-explanation .recommend-heading h2 {
+  font-weight: 700;
+}
+ 
+/* 'AI 최초 분류' 문장: 기존 12.8px에서 1px 작게, 검회색 */
+.result-explanation > .result-classification {
+  font-size: 11.8px;
+  color: #3f4744;
+}
+ 
+ 
 /* ========================================
    8. 전체 로딩 화면
    흰 배경, 가운데에 마스코트와 검회색 안내 문구
    ======================================== */
-
+ 
 .loading-screen {
   position: fixed;
   inset: 0;
   z-index: 100;
-
+ 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-
+ 
   background: #fff;
 }
-
+ 
 .loading-mascot {
   display: block;
   width: 96px;
   aspect-ratio: 225 / 249;
   background: center / contain no-repeat;
 }
-
+ 
 .loading-screen > p {
   margin: 0;
   font-size: 15px;
   color: #3f4744;
 }
-
-/*1/3 폭에 맞춰 글씨와 여백을 줄임 */
-@media (max-width: 560px) {
-  .buddy-menu-head { padding: 0 8px 0 12px; }
-  .buddy-menu ul { padding: 6px 4px; }
-  .buddy-menu li button { padding: 12px 6px; gap: 6px; font-size: 12px; }
-  .buddy-menu li svg { width: 16px; }
+ 
+ 
+/* ========================================
+   9. 상단 로고: 버드가드 방패 로고 이미지
+   ======================================== */
+ 
+.topbar .brand-mascot {
+  background: #fff center / contain no-repeat;
+  border: 1px solid var(--line);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .buddy-menu { transition: none; }
+ 
+ 
+/* ========================================
+   10. 버디존 지도 아래: 선택한 매장 / 버디존 안내 구분
+   ======================================== */
+ 
+/* 두 블록 위의 작은 구분 제목 */
+.buddy-section-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #8a948f;
 }
+ 
+/* 선택한 매장: 흰 카드 + 왼쪽 초록 강조선 */
+.buddy-store-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px #1f493616;
+}
+ 
+.buddy-store-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+ 
+.buddy-store-head .buddy-place-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+ 
+.buddy-store-head h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+ 
+.buddy-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: #e6f7f0;
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 800;
+}
+ 
+.buddy-store-badge svg {
+  width: 11px;
+}
+ 
+.buddy-store-meta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+ 
+.buddy-store-meta > div {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+ 
+.buddy-store-meta dt {
+  color: var(--muted);
+}
+ 
+.buddy-store-meta dd {
+  margin: 0;
+  color: var(--ink);
+}
+ 
+.buddy-store-card .place-rating {
+  margin-top: 0;
+}
+ 
+/* 버디존 안내: 테두리 없는 연한 회색 안내 영역 */
+.buddy-about {
+  margin-top:80px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f4f6f5;
+}
+ 
+.buddy-about-body {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+ 
+.buddy-about-body > img {
+  width: 88px;
+  height: 72px;
+  object-fit: contain;
+}
+ 
+.buddy-about-body h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+ 
+.buddy-about-body p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #536b62;
+}
+ 
+.buddy-about-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+ 
+.buddy-about-benefits span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 5px;
+  border-radius: 10px;
+  background: #fff;
+  color: #65756f;
+  font-size: 10px;
+}
+ 
+.buddy-about-benefits svg {
+  width: 18px;
+}
+ 
+.buddy-about-benefits b {
+  color: var(--ink);
+}
+ 

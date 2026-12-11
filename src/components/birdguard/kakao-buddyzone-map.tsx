@@ -1,10 +1,10 @@
 "use client";
-
+ 
 import { ArrowLeft, Check, MapPin, Menu, Search, Star, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadBuddyzones, type BuddyzonePlace } from "@/lib/buddyzone-storage";
 import { loadKakaoMaps, type KakaoMap, type KakaoMaps, type KakaoMarker } from "@/lib/kakao-maps";
-
+ 
 type Props = { selectedPlace?: BuddyzonePlace; onBack: () => void };
 const categories = ["전체", "카페", "상점", "학교", "공공기관", "기타"];
 const menuItems = [
@@ -19,7 +19,7 @@ const certifiedPlaces: BuddyzonePlace[] = [
   { id: "certified-school", storeName: "새숨 학교", address: "서울시 서대문구 연세로 50", category: "학교", latitude: 37.5658, longitude: 126.9386, createdAt: "2026-07-14T00:00:00.000Z" },
   { id: "certified-public", storeName: "푸른길 공공센터", address: "서울시 중구 세종대로 110", category: "공공기관", latitude: 37.5663, longitude: 126.9779, createdAt: "2026-06-30T00:00:00.000Z" },
 ];
-
+ 
 export function KakaoBuddyzoneMap({ selectedPlace, onBack }: Props) {
   const container = useRef<HTMLDivElement>(null); const mapRef = useRef<KakaoMap | null>(null); const markersRef = useRef<KakaoMarker[]>([]);
   const [maps, setMaps] = useState<KakaoMaps | null>(null); const [places, setPlaces] = useState<BuddyzonePlace[]>(certifiedPlaces);
@@ -30,7 +30,7 @@ export function KakaoBuddyzoneMap({ selectedPlace, onBack }: Props) {
   useEffect(() => { if (!menuOpen) return; const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, [menuOpen]);
   useEffect(() => { const stored = loadBuddyzones(); setPlaces([...stored, ...certifiedPlaces]); if (selectedPlace) setFocusedPlace(selectedPlace); loadKakaoMaps().then(sdk => { setMaps(sdk); setStatus("ready"); }).catch(error => setStatus(error instanceof Error && error.message.includes("키") ? "missing" : "error")); }, [selectedPlace]);
   const visiblePlaces = useMemo(() => places.filter(place => (activeCategory === "전체" || place.category === activeCategory) && (!query.trim() || `${place.storeName} ${place.address}`.toLowerCase().includes(query.trim().toLowerCase()))), [activeCategory, places, query]);
-
+ 
   useEffect(() => {
     if (!maps || !container.current) return;
     const initialPlace = selectedPlace ?? visiblePlaces[0];
@@ -45,7 +45,7 @@ export function KakaoBuddyzoneMap({ selectedPlace, onBack }: Props) {
     const focus = visiblePlaces.find(place => place.id === selectedPlace?.id) ?? visiblePlaces[0];
     if (focus) mapRef.current.setCenter(new maps.LatLng(focus.latitude, focus.longitude));
   }, [focusedPlace.id, maps, selectedPlace, visiblePlaces]);
-
+ 
   return <section className="buddy-map-page">
     <div className="registration-title"><button type="button" onClick={onBack} aria-label="등록 화면으로"><ArrowLeft /></button><h1>버디존 지도</h1><button type="button" aria-label="메뉴" aria-haspopup="true" aria-expanded={menuOpen} aria-controls="buddy-map-menu" onClick={() => setMenuOpen(true)}><Menu /></button></div>
     {menuOpen && <div className="buddy-menu-backdrop" onClick={() => setMenuOpen(false)} />}
@@ -61,7 +61,26 @@ export function KakaoBuddyzoneMap({ selectedPlace, onBack }: Props) {
       {status === "error" && <div className="map-state map-config"><MapPin /><b>지도를 불러오지 못했습니다</b><p>JavaScript 키와 카카오 개발자 콘솔의 등록 도메인을 확인해 주세요.</p></div>}
       {status === "ready" && visiblePlaces.length === 0 && <div className="map-empty-result">조건에 맞는 등록 버디존이 없습니다.</div>}
     </div>
-    <article className="buddy-place-card certified-place-card"><div className="buddy-place-icon"><MapPin /></div><div><div className="place-title"><h2>{focusedPlace.storeName}</h2><span><Check /> 인증 매장</span></div><p>{focusedPlace.address}</p><small>{focusedPlace.category} · 설치일: {new Date(focusedPlace.createdAt).toLocaleDateString("ko-KR")}</small><div className="place-rating"><Star /> 5×10 규격 설치 인증 완료</div></div><img src="/mascot/birdyzone-certified.png" alt="버디존 인증 마스코트" /></article>
-    <aside className="buddyzone-info certified-info"><img src="/mascot/birdyzone-certified.png" alt="창문 충돌 방지 시공을 인증하는 버드가드 마스코트" /><div><h2>버디존이란?</h2><p>버드가드 스티커를 설치하고 인증하면 지도에 표시되어 더 많은 사람에게 조류 친화적인 공간임을 알릴 수 있어요!</p><div><span><MapPin /><b>지도 노출</b></span><span><Check /><b>인증 현판</b></span><span><Star /><b>신뢰도 향상</b></span></div></div></aside>
+    <section className="buddy-selected" aria-label="선택한 버디존 매장">
+      <p className="buddy-section-label">지도에서 선택한 매장</p>
+      <article className="buddy-store-card">
+        <div className="buddy-store-head"><div className="buddy-place-icon"><MapPin /></div><div><h2>{focusedPlace.storeName}</h2><span className="buddy-store-badge"><Check /> 인증 매장</span></div></div>
+        <dl className="buddy-store-meta">
+          <div><dt>주소</dt><dd>{focusedPlace.address}</dd></div>
+          <div><dt>분류</dt><dd>{focusedPlace.category}</dd></div>
+          <div><dt>설치일</dt><dd>{new Date(focusedPlace.createdAt).toLocaleDateString("ko-KR")}</dd></div>
+        </dl>
+        <div className="place-rating"><Star /> 5×10 규격 설치 인증 완료</div>
+      </article>
+    </section>
+    <aside className="buddy-about" aria-label="버디존 안내">
+      <p className="buddy-section-label">안내</p>
+      <div className="buddy-about-body">
+        <img src="/mascot/birdyzone-certified.png" alt="창문 충돌 방지 시공을 인증하는 버드가드 마스코트" />
+        <div><h2>버디존이란?</h2><p>버드가드 스티커를 설치하고 인증하면 지도에 표시되어 더 많은 사람에게 조류 친화적인 공간임을 알릴 수 있어요!</p></div>
+      </div>
+      <div className="buddy-about-benefits"><span><MapPin /><b>지도 노출</b></span><span><Check /><b>인증 현판</b></span><span><Star /><b>신뢰도 향상</b></span></div>
+    </aside>
   </section>;
 }
+ 
